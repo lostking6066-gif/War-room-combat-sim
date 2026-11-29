@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAR-ROOM v16.74 — 1v1 Death Battles</title>
+<title>WAR-ROOM v16.75 — 1v1 Death Battles</title>
 <style>
 :root{--bg:#07090f;--panel:#0f131f;--border:#1a2236;--cyan:#00f0ff;--mag:#ff007f;--green:#00ff66;--yellow:#ffcc00;--main:#e2e8f0;--dim:#8fa3bf}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
@@ -66,7 +66,7 @@ details.adv{background:#0f131f;border:1px solid var(--border);border-radius:8px;
 </style>
 </head>
 <body>
-<header><div><h1>WAR-ROOM v16.74</h1><span>1V1 DEATH BATTLES • TEXT BREAKDOWN FIRST</span></div><div><!-- v12: no status badges on the selection interface. Connection status lives only on the tester surface. --></div></header>
+<header><div><h1>WAR-ROOM v16.75</h1><span>1V1 DEATH BATTLES • TEXT BREAKDOWN FIRST</span></div><div><!-- v12: no status badges on the selection interface. Connection status lives only on the tester surface. --></div></header>
 <main>
 <section id="draft-screen" class="screen active">
 <div id="daily-banner"></div>
@@ -3164,7 +3164,7 @@ function validateImportedEpisodeV15(x){
   if(Array.isArray(x.eventRecord)){for(let i=0;i<x.eventRecord.length;i++){const e=x.eventRecord[i]; if(!e||typeof e!=='object'||typeof e.type!=='string'||typeof e.round!=='number') return {ok:false,legacy:false,reason:'Imported event record entry '+i+' is malformed (missing type or round).'};}}
   if(x.finalRecord&&x.finalRecord.winner&&x.finalRecord.winner!==x.winner&&x.finalRecord.winner!=='Stalemate'&&x.finalRecord.winner!=='Tie') return {ok:false,legacy:false,reason:'Imported record contradicts itself: finalRecord.winner ('+x.finalRecord.winner+') does not match winner ('+x.winner+').'};
   if(x.validation&&typeof x.validation!=='object') return {ok:false,legacy:false,reason:'Imported record has a malformed validation block.'};
-  const legacy=!['v15','v15.1','v16','v16.1','v16.2','v16.3','v16.4','v16.5','v16.6','v16.7','v16.8','v16.9','v16.10','v16.11','v16.12','v16.13','v16.14','v16.15','v16.16','v16.17','v16.18','v16.19','v16.20','v16.21','v16.22','v16.23','v16.24','v16.25','v16.26','v16.27','v16.28','v16.29','v16.30','v16.31','v16.32','v16.33','v16.34','v16.35','v16.36','v16.37','v16.38','v16.39','v16.40','v16.41','v16.42','v16.43','v16.44','v16.45','v16.46','v16.47','v16.48','v16.49','v16.50','v16.51','v16.52','v16.53','v16.54','v16.55','v16.56','v16.57','v16.58','v16.59','v16.60','v16.61','v16.62','v16.63','v16.64','v16.65','v16.66','v16.67','v16.68','v16.69','v16.70','v16.71','v16.72','v16.73'].includes(x.formatVersion);
+  const legacy=!['v15','v15.1','v16','v16.1','v16.2','v16.3','v16.4','v16.5','v16.6','v16.7','v16.8','v16.9','v16.10','v16.11','v16.12','v16.13','v16.14','v16.15','v16.16','v16.17','v16.18','v16.19','v16.20','v16.21','v16.22','v16.23','v16.24','v16.25','v16.26','v16.27','v16.28','v16.29','v16.30','v16.31','v16.32','v16.33','v16.34','v16.35','v16.36','v16.37','v16.38','v16.39','v16.40','v16.41','v16.42','v16.43','v16.44','v16.45','v16.46','v16.47','v16.48','v16.49','v16.50','v16.51','v16.52','v16.53','v16.54','v16.55','v16.56','v16.57','v16.58','v16.59','v16.60','v16.61','v16.62','v16.63','v16.64','v16.65','v16.66','v16.67','v16.68','v16.69','v16.70','v16.71','v16.72','v16.73','v16.74'].includes(x.formatVersion);
   return {ok:true,legacy:legacy,reason:legacy?'Saved in an older format — read-only, format differs.':'Valid v15/v15.1/v16/v16.1/v16.2/v16.3/v16.4/v16.5/v16.6/v16.7/v16.8/v16.9/v16.10/v16.11/v16.12/v16.13/v16.14/v16.15/v16.16/v16.17/v16.18/v16.19/v16.20 record.'};
 }
 function fighterSnapshotForV15(f){return {id:f.id,name:f.name,variant:f.variant||'Base',variantId:f.variantId||'base',instanceId:f.instanceId||null,hp:f.maxHp,startHp:f.startHp||f.maxHp,atk:f.startAtk||f.atk,def:f.startDef||f.def,tier:f.tier,sig:f.sig,sigMult:f.sigMult,trans:f.trans||'',powers:(typeof structuredPowersForV14==='function'?structuredPowersForV14(f).map(p=>p.name):[]),weak:f.weak||'',style:f.style||''};}
@@ -6379,13 +6379,15 @@ function buildVerdictFallbackV1614(b) {
      as winner and loser state, so a reader who jumps to the end can verify
      the ending without going back to panel 4. */
   var _p5v1674 = variant17;
-  try { if (b.seed !== undefined && b.seed !== null) _p5v1674 = hash1634([String(b.seed), 'p5'].join('|')) % 3; } catch (e) {}
+  try { if (b.seed !== undefined && b.seed !== null) _p5v1674 = (hash1634([String(b.seed), 'p5'].join('|')) >>> 7) % 4; } catch (e) {}
   var _p5fin = k.finisher ? ("The finishing blow was " + k.finisher + ". ") : "";
   var p5 = (_p5v1674 === 1)
     ? (k.winner + " won. " + k.loser + " is " + statePhrase + " on " + k.battlefield + ". " + _p5fin + "The record leaves no other winner: " + k.winner + ".")
     : (_p5v1674 === 2
-      ? (k.winner + " takes it. " + k.loser + " is " + statePhrase + " on " + k.battlefield + ". " + _p5fin + "The verdict is clear: " + k.winner + " — the fight that was recorded allows nothing else.")
-      : (k.winner + " won. " + k.loser + " is " + statePhrase + " on " + k.battlefield + ". " + _p5fin + "The verdict is clear: " + k.winner + ". No other result fits the fight that was recorded."));
+      ? (k.winner + " takes it. " + k.loser + " is " + statePhrase + " on " + k.battlefield + ". " + _p5fin + "The verdict is clear: " + k.winner + " won — the fight that was recorded allows nothing else.")
+      : (_p5v1674 === 3
+          ? (k.winner + " takes it. " + k.loser + " is " + statePhrase + " on " + k.battlefield + ". " + _p5fin + "No other result fits the fight that was recorded: " + k.winner + " won.")
+          : (k.winner + " won. " + k.loser + " is " + statePhrase + " on " + k.battlefield + ". " + _p5fin + "The verdict is clear: " + k.winner + ". No other result fits the fight that was recorded.")));
   return [p1, p2, p3, p4, p5].filter(function (s) { return !!s; }).join("\n\n");
 }
 function splitVerdictPanelsV1614(text) {
@@ -6690,7 +6692,7 @@ function verdictFailedNamesV1614(checks) { return (checks || []).filter(function
    invented closeness. The system scales to the 600 roster target
    because breakdowns are generated on first click and cached per
    distinct pair/outcome — never pre-generated for every pair. */
-var V1620_BREAKDOWN_CACHE_KEY = 'warroom_breakdown_cache_v1674';
+var V1620_BREAKDOWN_CACHE_KEY = 'warroom_breakdown_cache_v1675';
 var V1619_OFFLINE_BREAKDOWN_LABEL = 'Breakdown — written on this device, no internet needed.';
 var V1619_BREAKDOWN_HEADINGS = ['Matchup', 'Fighter A best case', 'Fighter B best case', 'Best plan', 'Why it stalls', 'Criteria scoreboard', 'Finishing sequence', 'Finisher and loser state', 'Verdict'];
 /* ============ WAR-ROOM v16.20: EXPANDED PAIRING + FIXES ============
@@ -11478,9 +11480,10 @@ function pastSceneV1662(loseBattle, L, frozen) {
   if (!first) return '';
   first = first.charAt(0).toLowerCase() + first.slice(1);
   var _pv1674 = 0;
-  try { _pv1674 = hash1634([String((frozen && frozen.seed !== undefined && frozen.seed !== null) ? frozen.seed : ''), 'pastScene'].join('|')) % 3; } catch (e) {}
+  try { _pv1674 = (hash1634([String((frozen && frozen.seed !== undefined && frozen.seed !== null) ? frozen.seed : ''), 'pastScene'].join('|')) >>> 7) % 4; } catch (e) {}
   if (_pv1674 === 1) return ' ' + L + ' ' + first + ' — that is on the record, not a guess about ' + L + '.';
   if (_pv1674 === 2) return ' The record shows ' + L + ' ' + first + ' — that is what ' + L + ' does, not a guess.';
+  if (_pv1674 === 3) return ' ' + L + ' ' + first + ' — that is on file, not invented.';
   return ' ' + L + ' ' + first + ' — so this is not a guess, it is what ' + L + ' does.';
 }
 /* v16.62 (step 4): the mechanism sentence — ONE named mechanism, beside the
@@ -11505,7 +11508,7 @@ function mechanismV1662(frozen, winBattle, loseBattle) {
   var winRec = (W === frozen.fighterA.name) ? frozen.fighterA : frozen.fighterB;
   var loseRec = (W === frozen.fighterA.name) ? frozen.fighterB : frozen.fighterA;
   var L = loseRec.name;
-  var _mv1674 = hash1634([frozen.seed, 'mechanism'].join('|')) % 3;
+  var _mv1674 = (hash1634([frozen.seed, 'mechanism'].join('|')) >>> 7) % 4;
   if (crit === 'incapacitation') {
     var inc = (W === frozen.fighterA.name) ? (frozen.inputs && frozen.inputs.incapA) : (frozen.inputs && frozen.inputs.incapB);
     var pw = (inc && inc.power) ? inc.power : null;
@@ -11518,7 +11521,8 @@ function mechanismV1662(frozen, winBattle, loseBattle) {
     var _mi = [
       ' The mechanism is ' + pw.name + ': ' + does.replace(/\.+$/, '') + ', and the only ways out of it are ' + bb.replace(/\.+$/, '') + '.',
       ' The mechanism is ' + pw.name + ' itself: ' + does.replace(/\.+$/, '') + ', and nothing but ' + bb.replace(/\.+$/, '') + ' gets ' + L + ' out of it.',
-      ' It works through ' + pw.name + ': ' + does.replace(/\.+$/, '') + ', and the only ways out of it are ' + bb.replace(/\.+$/, '') + '.'
+      ' It works through ' + pw.name + ': ' + does.replace(/\.+$/, '') + ', and the only ways out of it are ' + bb.replace(/\.+$/, '') + '.',
+      ' The mechanism is ' + pw.name + ' at work: ' + does.replace(/\.+$/, '') + ', and only ' + bb.replace(/\.+$/, '') + ' gets ' + L + ' out of it.'
     ];
     return _mi[_mv1674];
   }
@@ -11528,7 +11532,8 @@ function mechanismV1662(frozen, winBattle, loseBattle) {
     var _ms = [
       ' The mechanism is the limit itself: ' + L + ' runs out first, and ' + W + ' finishes the weakened ' + L + '.',
       ' The mechanism is the limit itself: ' + L + ' runs out first, and ' + W + ' closes on the weakened ' + L + '.',
-      ' The mechanism is the limit: ' + L + ' fades first, and ' + W + ' finishes the weakened ' + L + '.'
+      ' The mechanism is the limit: ' + L + ' fades first, and ' + W + ' finishes the weakened ' + L + '.',
+      ' The mechanism is the limit itself: ' + L + ' runs out first, and ' + W + ' ends the weakened ' + L + '.'
     ];
     return _ms[_mv1674];
   }
@@ -11539,7 +11544,8 @@ function mechanismV1662(frozen, winBattle, loseBattle) {
     var _mc = [
       ' The mechanism is the block: ' + L + ' cannot hurt ' + W + ' — no recorded bypass answers it.',
       ' The mechanism is the wall: ' + L + ' cannot hurt ' + W + ' with anything the record gives ' + L + ', and no bypass answers it.',
-      ' The mechanism is the block itself: ' + L + ' cannot hurt ' + W + ', and the record holds no bypass for ' + L + '.'
+      ' The mechanism is the block itself: ' + L + ' cannot hurt ' + W + ', and the record holds no bypass for ' + L + '.',
+      ' The mechanism is the wall itself: ' + L + ' cannot hurt ' + W + ', and nothing in the record opens a way through.'
     ];
     return _mc[_mv1674];
   }
@@ -11547,7 +11553,8 @@ function mechanismV1662(frozen, winBattle, loseBattle) {
     var _mt = [
       ' The mechanism is the gap: ' + W + ' fights ' + winRec.tier + ', ' + L + ' fights ' + loseRec.tier + '.',
       ' The mechanism is the tier gap: ' + W + ' fights ' + winRec.tier + ' against ' + L + ' at ' + loseRec.tier + '.',
-      ' The mechanism is the gap between them: ' + W + ' at ' + winRec.tier + ', ' + L + ' at ' + loseRec.tier + '.'
+      ' The mechanism is the gap between them: ' + W + ' at ' + winRec.tier + ', ' + L + ' at ' + loseRec.tier + '.',
+      ' The mechanism is the gap itself: ' + W + ' fights ' + winRec.tier + ', and ' + L + ' cannot reach it.'
     ];
     return _mt[_mv1674];
   }
@@ -11555,7 +11562,8 @@ function mechanismV1662(frozen, winBattle, loseBattle) {
     var _mp = [
       ' The mechanism is the pace: ' + W + ' sets it, and ' + L + ' never catches it.',
       ' The mechanism is the pace: ' + W + ' dictates it, and ' + L + ' spends the fight chasing it.',
-      ' The mechanism is the pace itself: ' + W + ' owns it, and ' + L + ' never takes it back.'
+      ' The mechanism is the pace itself: ' + W + ' owns it, and ' + L + ' never takes it back.',
+      ' The mechanism is the pace: ' + W + ' holds it, and ' + L + ' never gets near it.'
     ];
     return _mp[_mv1674];
   }
@@ -11563,7 +11571,8 @@ function mechanismV1662(frozen, winBattle, loseBattle) {
     var _md = [
       ' The mechanism is the body: ' + W + ' takes it, and ' + L + ' does not.',
       ' The mechanism is the body: ' + W + ' absorbs it, and ' + L + ' does not hold up.',
-      ' The mechanism is the body itself: ' + W + ' endures it, and ' + L + ' breaks first.'
+      ' The mechanism is the body itself: ' + W + ' endures it, and ' + L + ' breaks first.',
+      ' The mechanism is the body: ' + W + ' stands through it, and ' + L + ' goes down.'
     ];
     return _md[_mv1674];
   }
@@ -11603,14 +11612,14 @@ function escapeRoutesV1662(frozen, loseBattle) {
   if (loseRec.trans && items.length < 3) items.push('the transformation');
   if (!items.length) return '';
   var list = (items.length === 1) ? items[0] : (items.length === 2) ? items[0] + ' and ' + items[1] : items[0] + ', ' + items[1] + ', and ' + items[2];
-  var _ev1674 = hash1634([frozen.seed, 'escape'].join('|')) % 3;
+  var _ev1674 = (hash1634([frozen.seed, 'escape'].join('|')) >>> 7) % 4;
   var ans = '';
-  if (crit === 'incapacitation') ans = ['the stop still holds, and every backup runs into the same ending.', 'the stop still holds, and no backup changes the ending.', 'the stop does not break, and every backup ends the same way.'][_ev1674];
-  else if (crit === 'stamina') ans = ['the clock still runs out, and every backup runs into the same ending.', 'the clock still runs out, and no backup buys more time.', 'the limit still comes first, and every backup ends the same way.'][_ev1674];
-  else if (crit === 'cannot-harm') ans = ['nothing ' + L + ' has can hurt ' + W + ', and every backup runs into the same wall.', 'no backup ' + L + ' has can hurt ' + W + ', and every one of them hits the same wall.', L + ' still cannot hurt ' + W + ' with any of them, and the wall does not move.'][_ev1674];
-  else if (crit === 'tier difference') ans = ['the gap is still there, and every backup runs into the same ending.', 'the gap is still there, and no backup closes it.', 'the gap does not close, and every backup ends the same way.'][_ev1674];
-  else if (crit === 'speed') ans = ['the pace still belongs to ' + W + ', and every backup runs into the same ending.', 'the pace still belongs to ' + W + ', and no backup takes it from ' + W + '.', W + ' still sets the pace, and every backup ends the same way.'][_ev1674];
-  else if (crit === 'durability') ans = ['the body still holds, and every backup runs into the same ending.', 'the body still holds, and no backup gets through it.', W + '\'s body still holds, and every backup ends the same way.'][_ev1674];
+  if (crit === 'incapacitation') ans = ['the stop still holds, and every backup runs into the same ending.', 'the stop still holds, and no backup changes the ending.', 'the stop does not break, and every backup ends the same way.', 'the stop still holds, and no backup breaks it.'][_ev1674];
+  else if (crit === 'stamina') ans = ['the clock still runs out, and every backup runs into the same ending.', 'the clock still runs out, and no backup buys more time.', 'the limit still comes first, and every backup ends the same way.', 'the clock still runs out, and no backup stops it.'][_ev1674];
+  else if (crit === 'cannot-harm') ans = ['nothing ' + L + ' has can hurt ' + W + ', and every backup runs into the same wall.', 'no backup ' + L + ' has can hurt ' + W + ', and every one of them hits the same wall.', L + ' still cannot hurt ' + W + ' with any of them, and the wall does not move.', 'nothing ' + L + ' has can hurt ' + W + ', and no backup finds a way through.'][_ev1674];
+  else if (crit === 'tier difference') ans = ['the gap is still there, and every backup runs into the same ending.', 'the gap is still there, and no backup closes it.', 'the gap does not close, and every backup ends the same way.', 'the gap is still there, and no backup bridges it.'][_ev1674];
+  else if (crit === 'speed') ans = ['the pace still belongs to ' + W + ', and every backup runs into the same ending.', 'the pace still belongs to ' + W + ', and no backup takes it from ' + W + '.', W + ' still sets the pace, and every backup ends the same way.', 'the pace still belongs to ' + W + ', and no backup catches it.'][_ev1674];
+  else if (crit === 'durability') ans = ['the body still holds, and every backup runs into the same ending.', 'the body still holds, and no backup gets through it.', W + '\'s body still holds, and every backup ends the same way.', 'the body still holds, and no backup wears it down.'][_ev1674];
   else ans = ['the ending still holds, and every backup runs into the same ending.', 'the ending still holds, and no backup changes it.'][_ev1674 % 2];
   return 'Even if you give ' + L + ' ' + list + ', ' + ans;
 }
@@ -11675,15 +11684,15 @@ function bestPlanConditionV1662(frozen, loseRec, winRec, loseBattle) {
 function enderV1662(frozen, L) {
   var crit = frozen.decisiveCriterion;
   var sets = {
-    'incapacitation': ['{L} ended up held in place, out of moves.', '{L} ended up stopped, unable to continue.', '{L} ended up with no way back into the fight.'],
-    'stamina': ['{L} ended up spent, with nothing left in the tank.', '{L} ended up unable to rise, out of time.', '{L} ended up worn down to nothing.'],
-    'cannot-harm': ['{L} ended up with no way through.', '{L} never had a way to hurt.', '{L} ended up with nothing that could hurt.'],
-    'tier difference': ['{L} ended up outclassed, with nothing left to try.', '{L} ended up a step below, with the gap still there.', '{L} ended up beaten by the gap itself.'],
-    'speed': ['{L} was a step behind the whole fight.', '{L} ended up chasing a pace {L} never caught.', '{L} ended up where the slower fighter ends: behind.'],
-    'durability': ['{L} ended up broken, with the body giving out.', '{L} ended up where the weaker body ends: down.', '{L} ended up unable to take one more hit.']
+    'incapacitation': ['{L} ended up held in place, out of moves.', '{L} ended up stopped, unable to continue.', '{L} ended up with no way back into the fight.', '{L} ended up held, with the fight over.'],
+    'stamina': ['{L} ended up spent, with nothing left in the tank.', '{L} ended up unable to rise, out of time.', '{L} ended up worn down to nothing.', '{L} ended up empty, with nothing left to give.'],
+    'cannot-harm': ['{L} ended up with no way through.', '{L} never had a way to hurt.', '{L} ended up with nothing that could hurt.', '{L} ended up with nothing that could land.'],
+    'tier difference': ['{L} ended up outclassed, with nothing left to try.', '{L} ended up a step below, with the gap still there.', '{L} ended up beaten by the gap itself.', '{L} ended up out of reach, a step below.'],
+    'speed': ['{L} was a step behind the whole fight.', '{L} ended up chasing a pace {L} never caught.', '{L} ended up where the slower fighter ends: behind.', '{L} ended up trailing, never in step.'],
+    'durability': ['{L} ended up broken, with the body giving out.', '{L} ended up where the weaker body ends: down.', '{L} ended up unable to take one more hit.', '{L} ended up down, the body spent.']
   };
   var arr = sets[crit] || sets['durability'];
-  var h = hash1634([frozen.fighterA.id, frozen.fighterA.variant, frozen.fighterB.id, frozen.fighterB.variant, frozen.finisher, L].join('|'));
+  var h = hash1634([frozen.fighterA.id, frozen.fighterA.variant, frozen.fighterB.id, frozen.fighterB.variant, frozen.finisher, L, frozen.seed].join('|'));
   return arr[(h >>> 7) % arr.length].split('{L}').join(L);
 }
 /* ============ WAR-ROOM v16.63 — full narrow table + variant beats + F8 kill + Best-of-3 ============ */
